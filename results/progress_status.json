@@ -1,6 +1,6 @@
 {
   "topic": "K01",
-  "checked_at": "2026-10-24T08:00:23",
+  "checked_at": "2026-11-25T16:14:00",
   "data_ready": {
     "ml-100k": true
   },
@@ -10,42 +10,180 @@
     "changed": [],
     "topic_config_changed": []
   },
-  "runs": {},
+  "runs": {
+    "BPRMF": [
+      "base/seed0",
+      "base/seed1",
+      "base/seed42"
+    ]
+  },
   "results_files": [
-    ".gitkeep"
+    ".gitkeep",
+    "K01_node_support.csv",
+    "K01_test.csv",
+    "K01_tree_coverage.csv",
+    "K01_validation.csv"
   ],
   "tests": [
+    {
+      "test": "test_10_valid_mask_and_invalid_level_error",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "10. Kiểm tra tính đúng đắn của valid mask trong các trường hợp đặc biệt và bắt lỗi ValueError khi level sai.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_1_leaf_prototype_hand_calculated",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "1. Kiểm tra vector taxonomy cấp lá ('leaf') bằng ví dụ tính tay từng bước.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_2_parent_prototype_direct_mean_of_children",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "2. Kiểm tra vector taxonomy cấp cha ('parent') tính trực tiếp từ tập phim con phân biệt.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_3_multi_leaf_same_parent_no_double_counting",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "3. Phim có 2 nhãn lá cùng thuộc 1 cha (Phim 0 có cả A và B thuộc p, và giả sử thêm lá D thuộc q):",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_4_mix_prototype_formula_and_single_scaling",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "4. Prototype hỗn hợp ('mix') bằng đúng cân thang G2 của (0.5 * pooled_leaf + 0.5 * pooled_parent),",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_5_missing_metadata_fallback_to_cf",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "5. Phim thiếu metadata (không có nhãn lá nào) có vector taxonomy = 0, valid = False,",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_6_zero_support_node_handling",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "6. Khi một nhãn lá hoặc node cha không có phim train hỗ trợ (train_counts = 0 cho mọi phim thuộc nhãn đó),",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_7_no_nan_or_inf_including_real_bprmf_embeddings",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "7. Kiểm tra không phát sinh NaN hoặc Inf trên cả dữ liệu biên và dữ liệu thực tế MovieLens 100K (3 seed).",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_8_output_shapes_and_dtypes",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "8. Kiểm tra shape và dtype của đầu ra khớp chính xác với số phim và số chiều của item_vectors.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_9_input_immutability_and_item_order",
+      "file": "tests/test_K01_two_level.py",
+      "kind": "lõi",
+      "description": "9. Kiểm tra hàm không làm thay đổi các mảng đầu vào và bảo toàn thứ tự mã phim.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_candidate_masking_rules_g1",
+      "file": "tests/test_K01_week2.py",
+      "kind": "lõi",
+      "description": "Kiểm tra quy tắc loại phim đã tương tác dương trên giao thức G1:",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_empty_targets_handling",
+      "file": "tests/test_K01_week2.py",
+      "kind": "lõi",
+      "description": "Kiểm tra xử lý khi không có phim đích hợp lệ:",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_fixed_tie_break_across_runs_and_scores",
+      "file": "tests/test_K01_week2.py",
+      "kind": "lõi",
+      "description": "Khi nhiều phim có điểm bằng nhau, thứ tự phá hòa tuân theo đúng tie_break_permutation(num_items, 12345).",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_group_evaluation_preserves_full_catalog_ranking",
+      "file": "tests/test_K01_week2.py",
+      "kind": "lõi",
+      "description": "Đánh giá theo nhóm giữ nguyên bảng xếp hạng toàn bộ danh mục, chỉ thay tập đích của từng nhóm.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_hand_calculated_recall_at_10_and_ndcg_at_10",
+      "file": "tests/test_K01_week2.py",
+      "kind": "lõi",
+      "description": "Ví dụ tính tay Recall@10 và NDCG@10 với tập đích và danh sách top-10 đã biết.",
+      "status": "ĐẠT",
+      "message": ""
+    },
+    {
+      "test": "test_k01_parent_membership_validation_and_ml100k_tree_stats",
+      "file": "tests/test_K01_week2.py",
+      "kind": "lõi",
+      "description": "Kiểm tra hàm parent_membership của K01:",
+      "status": "ĐẠT",
+      "message": ""
+    },
     {
       "test": "test_tc1_tree_matches_appendix",
       "file": "tests/test_contract_K01.py",
       "kind": "hợp đồng",
       "description": "TC1: 18 lá MovieLens (bỏ unknown), 5 cha, mỗi lá thuộc đúng một cha; tên lá đúng chuỗi trong u.genre",
-      "status": "CHƯA LÀM",
-      "message": "CHƯA LÀM: parent_membership"
+      "status": "ĐẠT",
+      "message": ""
     },
     {
       "test": "test_tc2_parent_prototype_is_direct_mean_of_children",
       "file": "tests/test_contract_K01.py",
       "kind": "hợp đồng",
       "description": "TC2: phim có hai lá cùng cha chỉ góp một lần; prototype cha = trung bình trực tiếp phim con phân biệt",
-      "status": "CHƯA LÀM",
-      "message": "CHƯA LÀM: parent_membership"
+      "status": "ĐẠT",
+      "message": ""
     },
     {
       "test": "test_tc2b_two_level_vectors",
       "file": "tests/test_contract_K01.py",
       "kind": "hợp đồng",
       "description": "TC2b: vector hỗn hợp = cân thang G2 của 0,5 lá + 0,5 cha; phim không nhãn quay về CF",
-      "status": "CHƯA LÀM",
-      "message": "CHƯA LÀM: two_level_vectors"
+      "status": "ĐẠT",
+      "message": ""
     },
     {
       "test": "test_tc3_coverage_and_no_single_root",
       "file": "tests/test_contract_K01.py",
       "kind": "hợp đồng",
       "description": "TC3: có bảng độ phủ (số phim mất nhãn, số node mỗi cấp), không dùng gốc duy nhất; có kết quả 2 seed",
-      "status": "CHƯA LÀM",
-      "message": "CHƯA CÓ KẾT QUẢ: results/K01_tree_coverage.csv"
+      "status": "ĐẠT",
+      "message": ""
     },
     {
       "test": "test_exploratory_flag",
@@ -233,7 +371,7 @@
     }
   ],
   "summary": {
-    "hợp đồng CHƯA LÀM": 4,
-    "lõi ĐẠT": 23
+    "hợp đồng ĐẠT": 4,
+    "lõi ĐẠT": 39
   }
 }

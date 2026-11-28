@@ -1,0 +1,55 @@
+{
+  "experiment": "K01",
+  "option_locked": "Option A (methods = ['CF', 'leaf', 'mix'])",
+  "single_test_run_completed": true,
+  "timestamp_utc": "2026-11-15T14:58:41.561428+00:00",
+  "command": "python -m tools.experiments.run_K01",
+  "config_file": "configure/K01.txt",
+  "config_sha256": "8fffc157419de52d444ed271e06f8085a0cd759d9ae4bbf9a39c790673792bcb",
+  "tree_file": "metadata/convention_tree.json",
+  "tree_sha256": "14aff615a6406f25cc97edac35816023c3a06143f747a59fd825498679257d48",
+  "seeds": [
+    42,
+    0,
+    1
+  ],
+  "methods": [
+    "CF",
+    "leaf",
+    "mix"
+  ],
+  "mix_g": 0.5,
+  "tiebreak_seed": 12345,
+  "checkpoints": {
+    "42": {
+      "path": "log/BPRMF/ml-100k/base/seed42/best_validation_model.pt",
+      "sha256": "22275292faf98bac474d19153af0101fc282a2b088ac9b171b08f18badd27c6a"
+    },
+    "0": {
+      "path": "log/BPRMF/ml-100k/base/seed0/best_validation_model.pt",
+      "sha256": "2d31392f27637871dc954f7a65bfd105b8d063c7d65b4852e5a014ffa9a7a364"
+    },
+    "1": {
+      "path": "log/BPRMF/ml-100k/base/seed1/best_validation_model.pt",
+      "sha256": "e7feb4447787d00af1cad22101f22d3bbcfab45d4c6e2bc24c3f59e12753beb4"
+    }
+  },
+  "outputs": {
+    "K01_test.csv": {
+      "rows": 36,
+      "sha256": "b3689b95cc7d2a244813250387cfce6ce37f9d848913ddb8e91c12228426e5e1"
+    },
+    "K01_validation.csv": {
+      "rows": 36,
+      "sha256": "0fe85220c37a7a59fc78706ffb96c88959dc08acce7d8338dcaf3dd21c9c3948"
+    },
+    "K01_tree_coverage.csv": {
+      "rows": 1,
+      "sha256": "247d2db2e0898f342341bbc2f8bf920f928dcf945e449ad74f42ae20029a1b30"
+    },
+    "K01_node_support.csv": {
+      "rows": 23,
+      "sha256": "5015d46e3dade0556a096fb554edb13474af2451bafaec32e4e008ac557640e1"
+    }
+  }
+}

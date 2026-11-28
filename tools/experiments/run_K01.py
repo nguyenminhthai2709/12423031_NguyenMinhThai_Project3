@@ -6,6 +6,7 @@ Quy trình: g = 0,5 cố định cho mọi biến thể taxonomy (không chọn 
 Đầu ra: results/K01_validation.csv, results/K01_test.csv, results/K01_tree_coverage.csv, results/K01_node_support.csv.
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -20,12 +21,19 @@ from utility.utility_function import prototype as P  # noqa: E402
 from utility.utility_train import posthoc  # noqa: E402
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--splits", nargs="+", choices=("validation", "test"), default=["validation", "test"],
+                        help="Chọn split cần đánh giá (dùng --splits validation ở Tuần 6 để không mở test sớm)")
+    args = parser.parse_args(argv)
+    active_splits = tuple(dict.fromkeys(args.splits))
+
     config = common.topic_config("K01")
     parent_of, parent_ids = K.load_tree(PROJECT_ROOT / config.get("tree_file", "metadata/convention_tree.json"))
     methods = common.json_value(config, "methods", ["CF", "leaf", "mix"])
     g = float(config.get("mix_g", 0.5))
     validation_rows, test_rows, coverage_rows, support_rows = [], [], [], []
+    split_Select = {"validation": validation_rows, "test": test_rows}
     for seed in common.json_value(config, "seeds", [42, 0, 1]):
         bundle = common.load_base("BPRMF", seed, tag=config.get("base_tag", "base"))
         dataset = bundle.dataset
@@ -52,12 +60,15 @@ def main():
             else:
                 taxonomy, valid = K.two_level_vectors(items, labels, membership, counts, method)
                 vectors = P.mix(items, taxonomy, g, valid)
-            for split, rows in (("validation", validation_rows), ("test", test_rows)):
+            for split in active_splits:
+                rows = split_Select[split]
                 result, definitions = common.evaluate(dataset, config, common.dot_scores(users, vectors), split)
                 rows += common.rows(result, definitions, config, seed=seed, method=method,
                                     g=(1.0 if method == "CF" else g), checkpoint=str(bundle.run_dir))
-    common.write_csv("K01_validation.csv", validation_rows)
-    common.write_csv("K01_test.csv", test_rows)
+    if validation_rows:
+        common.write_csv("K01_validation.csv", validation_rows)
+    if test_rows:
+        common.write_csv("K01_test.csv", test_rows)
     common.write_csv("K01_tree_coverage.csv", coverage_rows)
     common.write_csv("K01_node_support.csv", support_rows)
     return 0

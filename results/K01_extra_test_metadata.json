@@ -1,0 +1,148 @@
+{
+  "dataset": "ml-100k",
+  "model": "BPRMF",
+  "seeds": [
+    42,
+    0,
+    1
+  ],
+  "splits": [
+    "test"
+  ],
+  "fixed_g": 0.5,
+  "g_grid": [
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "num_random_trees_per_seed": 10,
+  "random_tree_seed_formula": "np.random.default_rng(seed + 400)",
+  "paired_statistical_note": "10 cây ngẫu nhiên trong cùng một seed được lấy trung bình trên từng user trước khi so sánh ghép cặp; đơn vị quan sát là từng user vật lý (n_users), tuyệt đối không nhân 10 số lượng quan sát.",
+  "by_split": {
+    "test": {
+      "group_definitions": {
+        "rare_definition": "rare = (labels & (support < median(support[support > 0]))[None, :]).any(axis=1)",
+        "popular_definition": "popular = ~rare (complement of rare_leaf across all catalog items)",
+        "median_leaf_support": 65.0,
+        "num_rare_leaves": 9,
+        "num_popular_or_equal_leaves": 9,
+        "rare_items_count": 287,
+        "popular_items_count": 721,
+        "rare_leaf_names": [
+          "Animation",
+          "Documentary",
+          "Fantasy",
+          "Film-Noir",
+          "Horror",
+          "Musical",
+          "Mystery",
+          "War",
+          "Western"
+        ],
+        "non_rare_leaf_names": [
+          "Action",
+          "Adventure",
+          "Children's",
+          "Comedy",
+          "Crime",
+          "Drama",
+          "Romance",
+          "Sci-Fi",
+          "Thriller"
+        ],
+        "leaf_supports": {
+          "Action": 175,
+          "Adventure": 108,
+          "Animation": 36,
+          "Children's": 76,
+          "Comedy": 310,
+          "Crime": 72,
+          "Documentary": 17,
+          "Drama": 421,
+          "Fantasy": 13,
+          "Film-Noir": 19,
+          "Horror": 55,
+          "Musical": 51,
+          "Mystery": 50,
+          "Romance": 176,
+          "Sci-Fi": 84,
+          "Thriller": 184,
+          "War": 58,
+          "Western": 19
+        }
+      },
+      "random_tree_parent_counts": {
+        "action_adventure": 4,
+        "comedy_family": 3,
+        "drama_romance": 2,
+        "mystery_fantasy": 7,
+        "music_documentary": 2
+      },
+      "by_seed": {
+        "42": {
+          "checkpoint": "C:\\Project3\\K01_NguyenMinhThai-20261023T230635Z-1-001\\K01_NguyenMinhThai\\log\\BPRMF\\ml-100k\\base\\seed42",
+          "selected_g_on_validation": {
+            "leaf": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15582936155785843
+            },
+            "parent": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15678868017521552
+            },
+            "mix": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15600920974860594
+            }
+          },
+          "convention_mix_overall_ndcg10": 0.22466964379788879,
+          "num_random_trees": 10,
+          "num_random_trees_beating_convention": 6
+        },
+        "0": {
+          "checkpoint": "C:\\Project3\\K01_NguyenMinhThai-20261023T230635Z-1-001\\K01_NguyenMinhThai\\log\\BPRMF\\ml-100k\\base\\seed0",
+          "selected_g_on_validation": {
+            "leaf": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15737048065542794
+            },
+            "parent": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15635668707676273
+            },
+            "mix": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15637181554110374
+            }
+          },
+          "convention_mix_overall_ndcg10": 0.21797456776829255,
+          "num_random_trees": 10,
+          "num_random_trees_beating_convention": 2
+        },
+        "1": {
+          "checkpoint": "C:\\Project3\\K01_NguyenMinhThai-20261023T230635Z-1-001\\K01_NguyenMinhThai\\log\\BPRMF\\ml-100k\\base\\seed1",
+          "selected_g_on_validation": {
+            "leaf": {
+              "best_g": 0.9,
+              "best_validation_ndcg@10": 0.1580562075092122
+            },
+            "parent": {
+              "best_g": 0.9,
+              "best_validation_ndcg@10": 0.15828673994055759
+            },
+            "mix": {
+              "best_g": 0.95,
+              "best_validation_ndcg@10": 0.15756871946088305
+            }
+          },
+          "convention_mix_overall_ndcg10": 0.23221718962747895,
+          "num_random_trees": 10,
+          "num_random_trees_beating_convention": 2
+        }
+      }
+    }
+  },
+  "locked_validation_metadata_source": "results/K01_extra_metadata.json"
+}

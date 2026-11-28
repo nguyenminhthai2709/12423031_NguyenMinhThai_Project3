@@ -1,0 +1,19 @@
+leaf_node,leaf_train_items,support_tier,parent_node,parent_train_items,support_expansion_ratio
+Fantasy,13,Nhỏ (<30 phim),mystery_fantasy,342,26.31
+Documentary,17,Nhỏ (<30 phim),music_documentary,68,4.0
+Film-Noir,19,Nhỏ (<30 phim),mystery_fantasy,342,18.0
+Western,19,Nhỏ (<30 phim),action_adventure,261,13.74
+Animation,36,Trung bình (30–100 phim),comedy_family,361,10.03
+Mystery,50,Trung bình (30–100 phim),mystery_fantasy,342,6.84
+Musical,51,Trung bình (30–100 phim),music_documentary,68,1.33
+Horror,55,Trung bình (30–100 phim),mystery_fantasy,342,6.22
+War,58,Trung bình (30–100 phim),action_adventure,261,4.5
+Crime,72,Trung bình (30–100 phim),mystery_fantasy,342,4.75
+Children's,76,Trung bình (30–100 phim),comedy_family,361,4.75
+Sci-Fi,84,Trung bình (30–100 phim),mystery_fantasy,342,4.07
+Adventure,108,Lớn (>100 phim),action_adventure,261,2.42
+Action,175,Lớn (>100 phim),action_adventure,261,1.49
+Romance,176,Lớn (>100 phim),drama_romance,519,2.95
+Thriller,184,Lớn (>100 phim),mystery_fantasy,342,1.86
+Comedy,310,Lớn (>100 phim),comedy_family,361,1.16
+Drama,421,Lớn (>100 phim),drama_romance,519,1.23
